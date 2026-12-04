@@ -13,11 +13,16 @@
     background-color: #090807;
     color: #f7f5f0;
     scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
   }
 
   body {
     background-color: #090807;
     overflow-x: hidden;
+  }
+
+  section {
+    scroll-snap-align: start;
   }
 }
 
@@ -33,12 +38,10 @@
   font-family: var(--font-mono);
 }
 
-/* Crisp airy text shadow so light text stays legible directly over vivid scene photos */
 .text-photo-crisp {
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.78), 0 1px 4px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.78), 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
-/* Luminous hero typography matching reference video glow */
 .hero-glow-text {
   text-shadow:
     0 0 28px rgba(255, 255, 255, 0.35),
@@ -51,22 +54,6 @@
     0 0 55px rgba(255, 255, 255, 0.25);
 }
 
-/* Soft center cutout mask so Hero "Web Developer" passes naturally behind Shivang's seated figure */
-.hero-behind-mask {
-  -webkit-mask-image: radial-gradient(
-    ellipse 24% 62% at 54% 55%,
-    rgba(0, 0, 0, 0.08) 0%,
-    rgba(0, 0, 0, 0.22) 55%,
-    rgba(0, 0, 0, 1) 88%
-  );
-  mask-image: radial-gradient(
-    ellipse 24% 62% at 54% 55%,
-    rgba(0, 0, 0, 0.08) 0%,
-    rgba(0, 0, 0, 0.22) 55%,
-    rgba(0, 0, 0, 1) 88%
-  );
-}
-
 .perspective-1200 {
   perspective: 1200px;
 }
@@ -75,7 +62,6 @@
   transform-style: preserve-3d;
 }
 
-/* Hide horizontal scrollbar for dynamic project card track while preserving scrollability */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -93,19 +79,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #fbbf24;
-}
-
-@keyframes blink-caret {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-.animate-caret {
-  animation: blink-caret 0.9s infinite;
 }

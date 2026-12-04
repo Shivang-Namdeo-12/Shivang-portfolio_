@@ -189,6 +189,7 @@ export const PROJECTS = [
     subtitle: 'NASA Satellite Data Platform for Urban City Planning',
     badge: 'Top-10 Finalist · NASA Space Apps',
     accent: '#38BDF8',
+    image: '/images/project-astrovision.svg',
     stack: ['HTML5', 'CSS3', 'JavaScript', 'REST APIs', 'Landsat & MODIS'],
     role: 'Frontend Developer · Team Project',
     summary:
@@ -212,6 +213,7 @@ export const PROJECTS = [
     subtitle: 'AI-Powered Recipe Recommendation Platform',
     badge: 'IIIT Delhi Foodoscope "Fork It"',
     accent: '#34D399',
+    image: '/images/project-smartchef.svg',
     stack: ['HTML5', 'CSS3', 'JavaScript', 'REST APIs', 'RecipeDB', 'FlavorDB'],
     role: 'Frontend Developer · Team Project',
     summary:
@@ -235,6 +237,7 @@ export const PROJECTS = [
     subtitle: 'Responsive E-Commerce Food Ordering Platform',
     badge: 'End-to-End Ordering Flow',
     accent: '#F59E0B',
+    image: '/images/project-foodiecart.svg',
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Flexbox & Grid', 'Git & GitHub'],
     role: 'Frontend & UI Component Developer',
     summary:

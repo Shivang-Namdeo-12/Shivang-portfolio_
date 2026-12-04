@@ -3,11 +3,9 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { INTRO_LINES, PROFILE } from '../data/portfolioData';
 
-const INTRO_TITLE_WORDS = ['Introduce', 'Myself'];
-
 export default function AboutLineWriter() {
   const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.3 });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -15,50 +13,21 @@ export default function AboutLineWriter() {
   });
   const bgY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
-  const [typedChars, setTypedChars] = useState(() => INTRO_LINES.map(() => 0));
-  const [activeLineIdx, setActiveLineIdx] = useState(-1);
+  // Stage: 'idle' -> 'covering' (portrait fills screen) -> 'settled' (recedes & heading + all lines animate in)
+  const [stage, setStage] = useState('idle');
   const [runId, setRunId] = useState(0);
 
-  // Mathematically guaranteed smooth 60fps writing of all 5 lines within ~1.9 seconds
   useEffect(() => {
     if (!inView) return;
-
-    let rafId = 0;
-    const totalDurationMs = 1900;
-    const perLineMs = totalDurationMs / INTRO_LINES.length;
-    const startTime = performance.now();
-
-    const tick = (now) => {
-      const elapsed = now - startTime;
-      const lineIdx = Math.min(
-        INTRO_LINES.length,
-        Math.floor(elapsed / perLineMs)
-      );
-
-      setActiveLineIdx(lineIdx);
-      setTypedChars(
-        INTRO_LINES.map((line, idx) => {
-          const lineStart = idx * perLineMs;
-          const progress = Math.max(0, Math.min(1, (elapsed - lineStart) / perLineMs));
-          return Math.round(progress * line.length);
-        })
-      );
-
-      if (elapsed < totalDurationMs) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        setActiveLineIdx(INTRO_LINES.length);
-        setTypedChars(INTRO_LINES.map((l) => l.length));
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    setStage('covering');
+    const t = setTimeout(() => {
+      setStage('settled');
+    }, 620);
+    return () => clearTimeout(t);
   }, [inView, runId]);
 
   const handleReplay = () => {
-    setTypedChars(INTRO_LINES.map(() => 0));
-    setActiveLineIdx(0);
+    setStage('covering');
     setRunId((n) => n + 1);
   };
 
@@ -70,7 +39,7 @@ export default function AboutLineWriter() {
     >
       {/* 6th Uploaded Image clearly visible in the background */}
       <motion.div
-        style={{ y: bgY, scale: 1.07 }}
+        style={{ y: bgY, scale: 1.07, willChange: 'transform' }}
         className="pointer-events-none absolute inset-0"
       >
         <img
@@ -81,36 +50,46 @@ export default function AboutLineWriter() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/45" />
       </motion.div>
 
+      {/* Beat 1: Portrait sweeps forward to cover the whole section, then gracefully recedes back */}
+      <motion.div
+        initial={{ opacity: 0, scale: 1.08 }}
+        animate={
+          stage === 'covering'
+            ? { opacity: 0.96, scale: 1.02, x: '0%' }
+            : stage === 'settled'
+            ? { opacity: 0, scale: 0.84, x: '26%' }
+            : { opacity: 0, scale: 1.08 }
+        }
+        transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+      >
+        <img
+          src={PROFILE.photos.blazer}
+          alt="Shivang Namdeo portrait transition"
+          className="w-full h-full object-cover object-[50%_18%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/25" />
+      </motion.div>
+
+      {/* Beat 2: Left-aligned "Introduce Myself" + unified simultaneous 5-line animation */}
       <div className="relative z-10 max-w-5xl w-full mx-auto">
-        {/* Animated Heading matching Projects entrance */}
         <div className="flex flex-wrap items-end justify-between gap-4 pb-6 mb-10 border-b border-white/25">
-          <div>
-            <motion.span
-              initial={{ opacity: 0, y: 14 }}
-              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-              transition={{ duration: 0.45 }}
-              className="block font-mono-code text-xs tracking-[0.28em] uppercase text-amber-200 text-photo-crisp"
-            >
+          <motion.div
+            initial={{ opacity: 0, x: -48 }}
+            animate={
+              stage === 'settled'
+                ? { opacity: 1, x: 0 }
+                : { opacity: 0, x: -48 }
+            }
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="block font-mono-code text-xs tracking-[0.28em] uppercase text-amber-200 text-photo-crisp">
               01 · Introduction
-            </motion.span>
-            <h2 className="mt-2 font-heading text-4xl sm:text-6xl font-light tracking-tight text-white text-photo-crisp flex flex-wrap gap-x-4 overflow-hidden">
-              {INTRO_TITLE_WORDS.map((word, idx) => (
-                <motion.span
-                  key={word}
-                  initial={{ opacity: 0, y: 44 }}
-                  animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 44 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: idx * 0.12,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.span>
-              ))}
+            </span>
+            <h2 className="mt-2 font-heading text-4xl sm:text-6xl font-light tracking-tight text-white text-photo-crisp">
+              Introduce Myself
             </h2>
-          </div>
+          </motion.div>
 
           <button
             type="button"
@@ -122,36 +101,27 @@ export default function AboutLineWriter() {
           </button>
         </div>
 
-        {/* Simple, flowing 5-line text writing smoothly within ~2 seconds */}
-        <div className="space-y-5 text-photo-crisp">
-          {INTRO_LINES.map((line, index) => {
-            const charsShown = typedChars[index] ?? 0;
-            const isWriting = activeLineIdx === index;
-            const isStarted = charsShown > 0 || isWriting;
-
-            return (
-              <motion.p
-                key={index}
-                initial={{ opacity: 0, y: 26 }}
-                animate={
-                  inView
-                    ? { opacity: isStarted ? 1 : 0.18, y: 0 }
-                    : { opacity: 0, y: 26 }
-                }
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.12,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="text-lg sm:text-2xl md:text-[1.6rem] font-light leading-relaxed text-[#faf8f4] tracking-wide"
-              >
-                {line.slice(0, charsShown)}
-                {isWriting && (
-                  <span className="inline-block w-[2px] h-6 ml-1 align-middle bg-amber-200 animate-caret" />
-                )}
-              </motion.p>
-            );
-          })}
+        {/* Whole 5-line introduction animates smoothly together in one fluid sweep */}
+        <div className="space-y-4 text-photo-crisp">
+          {INTRO_LINES.map((line, index) => (
+            <motion.p
+              key={`${runId}-${index}`}
+              initial={{ opacity: 0, x: -32, y: 18 }}
+              animate={
+                stage === 'settled'
+                  ? { opacity: 1, x: 0, y: 0 }
+                  : { opacity: 0, x: -32, y: 18 }
+              }
+              transition={{
+                duration: 0.65,
+                delay: stage === 'settled' ? 0.08 + index * 0.08 : 0,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="text-lg sm:text-2xl md:text-[1.58rem] font-light leading-relaxed text-[#faf8f4] tracking-wide"
+            >
+              {line}
+            </motion.p>
+          ))}
         </div>
       </div>
     </section>

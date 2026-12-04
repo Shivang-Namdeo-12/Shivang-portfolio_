@@ -33,15 +33,15 @@ function SquareSkillTile({ skill, index, inView, activeSkill, onHover }) {
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 75, scale: 0.84 }}
+      initial={{ opacity: 0, x: 130, y: 95, scale: 0.55 }}
       animate={
         inView
-          ? { opacity: 1, y: 0, scale: 1 }
-          : { opacity: 0, y: 75, scale: 0.84 }
+          ? { opacity: 1, x: 0, y: 0, scale: 1 }
+          : { opacity: 0, x: 130, y: 95, scale: 0.55 }
       }
       transition={{
-        duration: 0.6,
-        delay: 0.22 + Math.min(index * 0.045, 0.72),
+        duration: 0.65,
+        delay: 0.18 + Math.min(index * 0.045, 0.72),
         ease: [0.22, 1, 0.36, 1],
       }}
       onMouseMove={handleMouseMove}
@@ -95,7 +95,7 @@ function SquareSkillTile({ skill, index, inView, activeSkill, onHover }) {
 
 export default function SkillsShowcase() {
   const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.22 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.3 });
 
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeSkill, setActiveSkill] = useState(SKILLS[0]);
@@ -121,7 +121,7 @@ export default function SkillsShowcase() {
       className="relative min-h-screen py-28 sm:py-36 px-6 sm:px-12 border-t border-white/15 overflow-hidden flex flex-col justify-center"
     >
       {/* 2nd Uploaded Image clearly visible in the background */}
-      <motion.div style={{ y: bgY, scale: 1.06 }} className="pointer-events-none absolute inset-0">
+      <motion.div style={{ y: bgY, scale: 1.06, willChange: 'transform' }} className="pointer-events-none absolute inset-0">
         <img
           src={PROFILE.scenes.skills}
           alt="Warm blurred architectural backdrop for skills"
@@ -131,7 +131,6 @@ export default function SkillsShowcase() {
       </motion.div>
 
       <div className="relative z-10 max-w-7xl w-full mx-auto">
-        {/* Letter-by-letter pop-up heading matching PROJECTS */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 mb-12 border-b border-white/25">
           <div>
             <motion.span
@@ -162,8 +161,8 @@ export default function SkillsShowcase() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, x: 40 }}
+            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
             transition={{ duration: 0.55, delay: 0.2 }}
             className="flex flex-wrap gap-2"
           >
@@ -195,15 +194,15 @@ export default function SkillsShowcase() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left: Rotating Skill Circle popping up cleanly */}
+          {/* Left: Rotating Skill Circle flies in from off-screen left when arriving */}
           <motion.div
-            initial={{ opacity: 0, y: 80, scale: 0.88 }}
+            initial={{ opacity: 0, x: -160, scale: 0.65, rotate: -40 }}
             animate={
               inView
-                ? { opacity: 1, y: 0, scale: 1 }
-                : { opacity: 0, y: 80, scale: 0.88 }
+                ? { opacity: 1, x: 0, scale: 1, rotate: 0 }
+                : { opacity: 0, x: -160, scale: 0.65, rotate: -40 }
             }
-            transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex items-center justify-center"
           >
             <div
@@ -214,7 +213,7 @@ export default function SkillsShowcase() {
               <div className="absolute inset-4 rounded-full border border-white/25" />
               <div className="absolute inset-14 rounded-full border border-dashed border-amber-200/35" />
 
-              <div className="relative z-20 w-40 h-40 rounded-full border border-white/25 bg-black/35 backdrop-blur-md flex flex-col items-center justify-center text-center p-4">
+              <div className="relative z-20 w-40 h-40 rounded-full border border-white/25 bg-black/35 backdrop-blur-sm flex flex-col items-center justify-center text-center p-4">
                 <div className="mb-1.5">
                   <SkillSymbol
                     iconKey={activeSkill?.iconKey || 'javascript'}
@@ -255,7 +254,7 @@ export default function SkillsShowcase() {
                       animate={{ rotate: orbitPaused ? undefined : -360 }}
                       transition={{ repeat: Infinity, duration: 30, ease: 'linear' }}
                       whileHover={{ scale: 1.2 }}
-                      className={`absolute w-11 h-11 rounded-xl border backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer ${
+                      className={`absolute w-11 h-11 rounded-xl border backdrop-blur-sm flex items-center justify-center transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-black/60 border-amber-200 shadow-[0_0_20px_rgba(251,191,36,0.45)]'
                           : 'bg-black/35 border-white/25 hover:border-white/60'
@@ -274,7 +273,7 @@ export default function SkillsShowcase() {
             </div>
           </motion.div>
 
-          {/* Right: Uniform Small Square Tiles popping up sequentially with Side-Hover Tilt */}
+          {/* Right: Square Tiles fly in from off-screen right/below */}
           <div className="lg:col-span-7">
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3.5 sm:gap-4">
               {filtered.map((skill, idx) => (

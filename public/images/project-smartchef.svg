@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="tableWarm" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#3a2818"/>
+      <stop offset="55%" stop-color="#1d140c"/>
+      <stop offset="100%" stop-color="#0d0906"/>
+    </radialGradient>
+    <radialGradient id="plateGrad" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f5f1e8"/>
+      <stop offset="80%" stop-color="#d6cfc2"/>
+      <stop offset="100%" stop-color="#a89f91"/>
+    </radialGradient>
+    <radialGradient id="pastaSauce" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="70%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#tableWarm)"/>
+
+  <!-- Warm wood grain lines -->
+  <g stroke="#5c3d24" stroke-opacity="0.22" stroke-width="2">
+    <path d="M0 70 Q400 95 800 65"/>
+    <path d="M0 190 Q380 215 800 185"/>
+    <path d="M0 330 Q420 355 800 325"/>
+  </g>
+
+  <!-- Warm spotlight glow -->
+  <ellipse cx="400" cy="225" rx="260" ry="190" fill="#fbbf24" fill-opacity="0.09"/>
+
+  <!-- Main Ceramic Dish Plate -->
+  <circle cx="400" cy="230" r="148" fill="#090705" fill-opacity="0.55" transform="translate(8, 12)"/>
+  <circle cx="400" cy="230" r="145" fill="url(#plateGrad)" stroke="#faf7f0" stroke-width="2"/>
+  <circle cx="400" cy="230" r="114" fill="#ebe5d9" stroke="#d4ccc0" stroke-width="1.5"/>
+
+  <!-- Plated Gourmet Pasta / Herb Bowl -->
+  <circle cx="400" cy="230" r="88" fill="url(#pastaSauce)"/>
+  <g stroke="#fef3c7" stroke-width="6" stroke-linecap="round" fill="none" stroke-opacity="0.9">
+    <path d="M342 218 C365 180 435 182 454 222"/>
+    <path d="M335 240 C360 278 440 275 462 234"/>
+    <path d="M358 205 C390 232 410 210 440 245"/>
+    <path d="M355 252 C388 220 420 250 445 212"/>
+  </g>
+
+  <!-- Cherry Tomatoes on Dish & Table -->
+  <g>
+    <circle cx="368" cy="202" r="13" fill="#dc2626"/><circle cx="364" cy="197" r="4" fill="#fca5a5" fill-opacity="0.7"/>
+    <circle cx="436" cy="248" r="12" fill="#ef4444"/><circle cx="432" cy="243" r="3.5" fill="#fca5a5" fill-opacity="0.7"/>
+    <circle cx="388" cy="264" r="11" fill="#b91c1c"/><circle cx="385" cy="260" r="3" fill="#fca5a5" fill-opacity="0.65"/>
+  </g>
+
+  <!-- Fresh Basil Leaves -->
+  <g fill="#16a34a" stroke="#4ade80" stroke-width="1">
+    <path d="M398 225 C380 205 398 182 415 198 C422 208 412 222 398 225 Z"/>
+    <path d="M402 226 C424 212 438 232 420 245 C408 250 400 238 402 226 Z"/>
+    <path d="M168 155 C148 135 168 112 186 128 C194 138 182 152 168 155 Z"/>
+  </g>
+
+  <!-- Fresh Ingredients Around the Plate (SmartChef ingredient scan) -->
+  <!-- Whole Heirloom Tomato (left) -->
+  <circle cx="155" cy="275" r="38" fill="#dc2626"/>
+  <circle cx="143" cy="262" r="10" fill="#f87171" fill-opacity="0.55"/>
+  <path d="M155 237 L149 225 M155 237 L164 226 M155 237 L142 238" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Garlic Cloves & Lemon Wedge (right) -->
+  <ellipse cx="645" cy="185" rx="28" ry="22" fill="#f5f0e6" stroke="#d6cfc2" stroke-width="1.5"/>
+  <ellipse cx="672" cy="212" rx="18" ry="14" fill="#ebe3d5" stroke="#c7bfb0" stroke-width="1.2"/>
+  <path d="M608 305 A48 48 0 0 1 688 305 Z" fill="#facc15" stroke="#fef08a" stroke-width="3"/>
+
+  <!-- Subtle AI Ingredient Recognition Brackets -->
+  <g stroke="#34d399" stroke-width="1.8" stroke-opacity="0.8">
+    <path d="M110 230 L110 218 L122 218 M200 230 L200 218 L188 218 M110 315 L110 327 L122 327 M200 315 L200 327 L188 327"/>
+    <path d="M600 155 L600 144 L612 144 M698 155 L698 144 L686 144 M600 228 L600 238 L612 238 M698 228 L698 238 L686 238"/>
+  </g>
+</svg>

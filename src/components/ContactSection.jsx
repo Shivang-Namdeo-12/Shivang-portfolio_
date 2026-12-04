@@ -1,13 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Github, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE, VISITOR_ROLES } from '../data/portfolioData';
 
 const CONTACT_LETTERS = ['C', 'O', 'N', 'T', 'A', 'C', 'T'];
 
 export default function ContactSection({ onInquirySaved }) {
   const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.22 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -77,6 +77,11 @@ export default function ContactSection({ onInquirySaved }) {
     }
   };
 
+  // Live 3-step completion indicator for modular console
+  const step1Done = form.name.trim().length >= 2 && form.email.includes('@');
+  const step2Done = Boolean(form.visitorRole);
+  const step3Done = form.message.trim().length >= 8;
+
   return (
     <section
       id="contact"
@@ -84,7 +89,7 @@ export default function ContactSection({ onInquirySaved }) {
       className="relative py-28 sm:py-36 px-6 sm:px-12 border-t border-white/15 overflow-hidden"
     >
       {/* 4th Uploaded Image vividly visible in the background */}
-      <motion.div style={{ y: bgY, scale: 1.06 }} className="pointer-events-none absolute inset-0">
+      <motion.div style={{ y: bgY, scale: 1.06, willChange: 'transform' }} className="pointer-events-none absolute inset-0">
         <img
           src={PROFILE.scenes.contact}
           alt="Warm studio lamp, open notebook and phone backdrop"
@@ -94,7 +99,6 @@ export default function ContactSection({ onInquirySaved }) {
       </motion.div>
 
       <div className="relative z-10 max-w-6xl mx-auto text-photo-crisp">
-        {/* Letter-by-letter pop-up heading matching PROJECTS */}
         <div className="pb-6 mb-12 border-b border-white/25 flex flex-wrap items-end justify-between gap-4">
           <div>
             <motion.span
@@ -124,120 +128,161 @@ export default function ContactSection({ onInquirySaved }) {
             </h2>
           </div>
 
-          <motion.span
-            initial={{ opacity: 0, y: 14 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="font-mono-code text-xs text-white/80"
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.55, delay: 0.2 }}
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-300/35 bg-black/30 backdrop-blur-sm px-4 py-1.5 text-xs font-mono-code text-emerald-200"
           >
-            {PROFILE.location}
-          </motion.span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <span>Open for Internships &amp; Frontend Roles</span>
+          </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: Sequential pop-up editorial contact details */}
-          <motion.div
-            initial={{ opacity: 0, y: 95, scale: 0.94 }}
-            animate={
-              inView
-                ? { opacity: 1, y: 0, scale: 1 }
-                : { opacity: 0, y: 95, scale: 0.94 }
-            }
-            transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 space-y-8 font-light"
-          >
-            <p className="text-2xl sm:text-3xl leading-snug text-white">
-              Looking for a dedicated{' '}
-              <span className="text-amber-200">Frontend &amp; Web Developer</span>{' '}
-              who cares about fluid craft? Let&apos;s talk.
-            </p>
+        {/* Modular 3-Part Contact Architecture */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Module A (Headline) + Module B (2x2 Interactive Channel Tiles) */}
+          <div className="lg:col-span-5 space-y-5">
+            <motion.div
+              initial={{ opacity: 0, x: -55 }}
+              animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -55 }}
+              transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-3xl border border-white/20 bg-black/25 backdrop-blur-sm p-6"
+            >
+              <p className="text-2xl sm:text-[1.7rem] font-light leading-snug text-white">
+                Let&apos;s build something{' '}
+                <span className="text-amber-200">fast, fluid, and memorable.</span>
+              </p>
+              <div className="mt-3 flex items-center gap-2 text-xs font-mono-code text-white/80">
+                <MapPin className="w-3.5 h-3.5 text-amber-200" />
+                {PROFILE.location}
+              </div>
+            </motion.div>
 
-            <div className="space-y-5 pt-2">
-              <div className="group border-b border-white/25 pb-3 flex items-center justify-between gap-3">
-                <div>
-                  <div className="font-mono-code text-[10px] tracking-widest text-white/70">
-                    EMAIL
+            {/* Module B: 2x2 Staggered Magnetic Channel Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {/* Email Module */}
+              <motion.div
+                initial={{ opacity: 0, y: 40, scale: 0.92 }}
+                animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
+                transition={{ duration: 0.55, delay: 0.3 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+                className="sm:col-span-2 rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm p-4 flex items-center justify-between gap-3 hover:border-amber-200/60 transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-amber-300/15 border border-amber-300/35 flex items-center justify-center text-amber-200 shrink-0">
+                    <Mail className="w-4 h-4" />
                   </div>
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="text-base sm:text-lg text-white hover:text-amber-200 transition-colors"
-                  >
-                    {PROFILE.email}
-                  </a>
+                  <div className="min-w-0">
+                    <div className="font-mono-code text-[10px] text-white/70">DIRECT EMAIL</div>
+                    <a href={`mailto:${PROFILE.email}`} className="text-sm text-white hover:text-amber-200 truncate block">
+                      {PROFILE.email}
+                    </a>
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopy('email', PROFILE.email)}
-                  className="p-2 rounded-full border border-white/25 bg-black/20 text-white hover:border-amber-200 cursor-pointer"
+                  className="p-2 rounded-full border border-white/20 bg-black/25 text-white hover:border-amber-200 cursor-pointer"
                   title="Copy email"
                 >
-                  {copiedField === 'email' ? (
-                    <Check className="w-4 h-4 text-emerald-300" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
+                  {copiedField === 'email' ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
-              </div>
+              </motion.div>
 
-              <div className="group border-b border-white/25 pb-3 flex items-center justify-between gap-3">
-                <div>
-                  <div className="font-mono-code text-[10px] tracking-widest text-white/70">
-                    PHONE
+              {/* Phone Module */}
+              <motion.div
+                initial={{ opacity: 0, y: 40, scale: 0.92 }}
+                animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
+                transition={{ duration: 0.55, delay: 0.38 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+                className="sm:col-span-2 rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm p-4 flex items-center justify-between gap-3 hover:border-sky-300/60 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-sky-300/15 border border-sky-300/35 flex items-center justify-center text-sky-200 shrink-0">
+                    <Phone className="w-4 h-4" />
                   </div>
-                  <a
-                    href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                    className="text-base sm:text-lg text-white hover:text-amber-200 transition-colors"
-                  >
-                    {PROFILE.phone}
-                  </a>
+                  <div>
+                    <div className="font-mono-code text-[10px] text-white/70">PHONE</div>
+                    <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="text-sm text-white hover:text-sky-200">
+                      {PROFILE.phone}
+                    </a>
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopy('phone', PROFILE.phone)}
-                  className="p-2 rounded-full border border-white/25 bg-black/20 text-white hover:border-amber-200 cursor-pointer"
+                  className="p-2 rounded-full border border-white/20 bg-black/25 text-white hover:border-sky-200 cursor-pointer"
                   title="Copy phone"
                 >
-                  {copiedField === 'phone' ? (
-                    <Check className="w-4 h-4 text-emerald-300" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
+                  {copiedField === 'phone' ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
-              </div>
+              </motion.div>
 
-              <div className="flex flex-wrap gap-5 pt-2 text-sm">
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-white hover:text-amber-200 transition-colors"
-                >
-                  <Github className="w-4 h-4" /> GitHub <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-white hover:text-amber-200 transition-colors"
-                >
-                  <Linkedin className="w-4 h-4" /> LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+              {/* GitHub & LinkedIn Modules */}
+              <motion.a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                initial={{ opacity: 0, y: 40, scale: 0.92 }}
+                animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
+                transition={{ duration: 0.55, delay: 0.44 }}
+                whileHover={{ y: -5, scale: 1.03 }}
+                className="rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm p-4 flex items-center justify-between hover:border-white/55 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2 text-sm text-white">
+                  <Github className="w-4 h-4" /> GitHub
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-white/75" />
+              </motion.a>
+
+              <motion.a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                initial={{ opacity: 0, y: 40, scale: 0.92 }}
+                animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
+                transition={{ duration: 0.55, delay: 0.5 }}
+                whileHover={{ y: -5, scale: 1.03 }}
+                className="rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm p-4 flex items-center justify-between hover:border-sky-300/60 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2 text-sm text-white">
+                  <Linkedin className="w-4 h-4 text-sky-300" /> LinkedIn
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-white/75" />
+              </motion.a>
+            </div>
+          </div>
+
+          {/* Right Column: Module C (Interactive 3-Step Recruiter Console) */}
+          <motion.div
+            initial={{ opacity: 0, x: 70, scale: 0.94 }}
+            animate={inView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 70, scale: 0.94 }}
+            transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 rounded-3xl border border-white/25 bg-black/25 backdrop-blur-md p-6 sm:p-8"
+          >
+            {/* Live Interactive 3-Step Indicator Bar */}
+            <div className="grid grid-cols-3 gap-2 pb-5 mb-6 border-b border-white/20 text-[11px] font-mono-code">
+              <div className={`flex items-center gap-2 transition-colors ${step1Done ? 'text-amber-200' : 'text-white/60'}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center border text-[10px] ${step1Done ? 'bg-amber-200 text-zinc-950 border-amber-200' : 'border-white/30'}`}>
+                  1
+                </span>
+                <span>Identity</span>
+              </div>
+              <div className={`flex items-center gap-2 transition-colors ${step2Done ? 'text-amber-200' : 'text-white/60'}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center border text-[10px] ${step2Done ? 'bg-amber-200 text-zinc-950 border-amber-200' : 'border-white/30'}`}>
+                  2
+                </span>
+                <span>Role</span>
+              </div>
+              <div className={`flex items-center gap-2 transition-colors ${step3Done ? 'text-amber-200' : 'text-white/60'}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center border text-[10px] ${step3Done ? 'bg-amber-200 text-zinc-950 border-amber-200' : 'border-white/30'}`}>
+                  3
+                </span>
+                <span>Message</span>
               </div>
             </div>
-          </motion.div>
 
-          {/* Right: Sequential pop-up Recruiter Connect Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 110, scale: 0.92 }}
-            animate={
-              inView
-                ? { opacity: 1, y: 0, scale: 1 }
-                : { opacity: 0, y: 110, scale: 0.92 }
-            }
-            transition={{ duration: 0.8, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6 }}
-            className="lg:col-span-7 rounded-3xl border border-white/25 bg-black/25 backdrop-blur-md p-6 sm:p-9 transition-shadow duration-300 hover:border-white/40 hover:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.8)]"
-          >
             <form onSubmit={handleSubmit} className="space-y-6 font-light">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
@@ -283,9 +328,11 @@ export default function ContactSection({ onInquirySaved }) {
                   {VISITOR_ROLES.map((role) => {
                     const selected = form.visitorRole === role;
                     return (
-                      <button
+                      <motion.button
                         key={role}
                         type="button"
+                        whileHover={{ scale: 1.04 }}
+                        whileTap={{ scale: 0.96 }}
                         onClick={() => setForm({ ...form, visitorRole: role })}
                         className={`px-3.5 py-1.5 rounded-full text-xs border transition cursor-pointer ${
                           selected
@@ -294,7 +341,7 @@ export default function ContactSection({ onInquirySaved }) {
                         }`}
                       >
                         {role}
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>
@@ -350,16 +397,18 @@ export default function ContactSection({ onInquirySaved }) {
               )}
 
               <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-                <button
+                <motion.button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-full bg-white text-zinc-950 font-medium text-sm px-7 py-3 hover:bg-amber-200 transition-all duration-300 disabled:opacity-60 cursor-pointer"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex items-center gap-2 rounded-full bg-white text-zinc-950 font-medium text-sm px-7 py-3 hover:bg-amber-200 transition-colors disabled:opacity-60 cursor-pointer"
                 >
+                  <Send className="w-4 h-4" />
                   {submitting ? 'Sending...' : 'Send Message'}
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-                <span className="font-mono-code text-[11px] text-white/70">
-                  Saved via Express + SQLite
+                </motion.button>
+                <span className="font-mono-code text-[11px] text-white/75">
+                  Persisted via Express + SQLite
                 </span>
               </div>
             </form>
