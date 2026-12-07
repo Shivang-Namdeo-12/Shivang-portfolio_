@@ -1,11 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Lock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE, VISITOR_ROLES } from '../data/portfolioData';
 
 const CONTACT_LETTERS = ['C', 'O', 'N', 'T', 'A', 'C', 'T'];
 
-export default function ContactSection({ onInquirySaved }) {
+export default function ContactSection({ onOpenOwnerInbox }) {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.25 });
 
@@ -25,7 +25,7 @@ export default function ContactSection({ onInquirySaved }) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
-  const [submittedInquiry, setSubmittedInquiry] = useState(null);
+  const [sentToName, setSentToName] = useState('');
   const [copiedField, setCopiedField] = useState('');
 
   const handleCopy = async (label, value) => {
@@ -43,6 +43,7 @@ export default function ContactSection({ onInquirySaved }) {
     setSubmitting(true);
     setErrorMsg('');
     setFieldErrors({});
+    setSentToName('');
 
     try {
       const res = await fetch('/api/contact', {
@@ -58,7 +59,7 @@ export default function ContactSection({ onInquirySaved }) {
           data.error || 'Please review the highlighted fields and try again.'
         );
       } else {
-        setSubmittedInquiry(data.inquiry);
+        setSentToName(data.senderName || form.name);
         setForm({
           name: '',
           email: '',
@@ -66,18 +67,16 @@ export default function ContactSection({ onInquirySaved }) {
           company: '',
           message: '',
         });
-        if (onInquirySaved) onInquirySaved(data.inquiry);
       }
     } catch {
       setErrorMsg(
-        'Could not reach the backend API server. Make sure the Node server is running on port 3001.'
+        'Could not reach the server right now. Please try again or email directly.'
       );
     } finally {
       setSubmitting(false);
     }
   };
 
-  // Live 3-step completion indicator for modular console
   const step1Done = form.name.trim().length >= 2 && form.email.includes('@');
   const step2Done = Boolean(form.visitorRole);
   const step3Done = form.message.trim().length >= 8;
@@ -139,7 +138,6 @@ export default function ContactSection({ onInquirySaved }) {
           </motion.div>
         </div>
 
-        {/* Modular 3-Part Contact Architecture */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Module A (Headline) + Module B (2x2 Interactive Channel Tiles) */}
           <div className="lg:col-span-5 space-y-5">
@@ -159,9 +157,7 @@ export default function ContactSection({ onInquirySaved }) {
               </div>
             </motion.div>
 
-            {/* Module B: 2x2 Staggered Magnetic Channel Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {/* Email Module */}
               <motion.div
                 initial={{ opacity: 0, y: 40, scale: 0.92 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
@@ -190,7 +186,6 @@ export default function ContactSection({ onInquirySaved }) {
                 </button>
               </motion.div>
 
-              {/* Phone Module */}
               <motion.div
                 initial={{ opacity: 0, y: 40, scale: 0.92 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
@@ -219,7 +214,6 @@ export default function ContactSection({ onInquirySaved }) {
                 </button>
               </motion.div>
 
-              {/* GitHub & LinkedIn Modules */}
               <motion.a
                 href={PROFILE.githubUrl}
                 target="_blank"
@@ -254,14 +248,13 @@ export default function ContactSection({ onInquirySaved }) {
             </div>
           </div>
 
-          {/* Right Column: Module C (Interactive 3-Step Recruiter Console) */}
+          {/* Right Column: Sender-Only Message Console */}
           <motion.div
             initial={{ opacity: 0, x: 70, scale: 0.94 }}
             animate={inView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 70, scale: 0.94 }}
             transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 rounded-3xl border border-white/25 bg-black/25 backdrop-blur-md p-6 sm:p-8"
           >
-            {/* Live Interactive 3-Step Indicator Bar */}
             <div className="grid grid-cols-3 gap-2 pb-5 mb-6 border-b border-white/20 text-[11px] font-mono-code">
               <div className={`flex items-center gap-2 transition-colors ${step1Done ? 'text-amber-200' : 'text-white/60'}`}>
                 <span className={`w-5 h-5 rounded-full flex items-center justify-center border text-[10px] ${step1Done ? 'bg-amber-200 text-zinc-950 border-amber-200' : 'border-white/30'}`}>
@@ -386,13 +379,13 @@ export default function ContactSection({ onInquirySaved }) {
                 </div>
               )}
 
-              {submittedInquiry && (
+              {sentToName && (
                 <motion.div
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="text-xs text-emerald-200 border-l-2 border-emerald-300 pl-3 py-1"
                 >
-                  Thank you, <strong>{submittedInquiry.name}</strong> — your note is saved to SQLite (Inquiry #{submittedInquiry.id}).
+                  Thank you, <strong>{sentToName}</strong> — your message has been delivered directly to Shivang.
                 </motion.div>
               )}
 
@@ -408,7 +401,7 @@ export default function ContactSection({ onInquirySaved }) {
                   {submitting ? 'Sending...' : 'Send Message'}
                 </motion.button>
                 <span className="font-mono-code text-[11px] text-white/75">
-                  Persisted via Express + SQLite
+                  Direct to Shivang&apos;s private inbox
                 </span>
               </div>
             </form>
@@ -417,7 +410,18 @@ export default function ContactSection({ onInquirySaved }) {
 
         <footer className="mt-20 pt-8 border-t border-white/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono-code text-white/75">
           <span>© {new Date().getFullYear()} {PROFILE.name}</span>
-          <span>Bhopal, Madhya Pradesh · Frontend &amp; Web Developer</span>
+          <div className="flex items-center gap-4">
+            <span>Bhopal, Madhya Pradesh · Frontend &amp; Web Developer</span>
+            <button
+              type="button"
+              onClick={onOpenOwnerInbox}
+              title="Owner Login"
+              className="inline-flex items-center gap-1 text-white/50 hover:text-amber-200 transition-colors cursor-pointer"
+            >
+              <Lock className="w-3 h-3" />
+              <span>Owner</span>
+            </button>
+          </div>
         </footer>
       </div>
     </section>

@@ -1,15 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Inbox, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-export default function Navbar({
-  introDone,
-  onReplayIntro,
-  onOpenAbout,
-  onOpenInbox,
-  inquiryCount,
-}) {
+export default function Navbar({ introDone, onReplayIntro, onOpenAbout }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -76,21 +70,6 @@ export default function Navbar({
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Replay</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenInbox}
-            title="View SQLite recruiter inbox"
-            className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/10 backdrop-blur-md px-3 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-400/20 transition cursor-pointer"
-          >
-            <Inbox className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Inbox</span>
-            {typeof inquiryCount === 'number' && (
-              <span className="rounded-full bg-amber-300 text-zinc-950 px-1.5 py-0.2 text-[10px] font-bold">
-                {inquiryCount}
-              </span>
-            )}
           </button>
         </div>
       </div>

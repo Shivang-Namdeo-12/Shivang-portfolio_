@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,7 +7,6 @@ import cors from 'cors';
 import {
   createInquiry,
   deleteInquiry,
-  getInquiryStats,
   listInquiries,
   updateInquiryStatus,
 } from './db.js';
@@ -24,17 +24,24 @@ app.use(express.json({ limit: '100kb' }));
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function keysMatch(provided, expected) {
+  if (typeof provided !== 'string' || !provided) return false;
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 app.get('/api/health', (_req, res) => {
-  const stats = getInquiryStats();
   res.json({
     ok: true,
     service: 'shivang-portfolio-api',
     database: 'sqlite',
-    totalInquiries: stats.total,
     timestamp: new Date().toISOString(),
   });
 });
 
+// Public endpoint: sender submits a message, receives confirmation only (no inbox access)
 app.post('/api/contact', (req, res) => {
   const { name, email, visitorRole, company = '', message } = req.body ?? {};
 
@@ -60,19 +67,20 @@ app.post('/api/contact', (req, res) => {
     const inquiry = createInquiry({ name, email, visitorRole, company, message });
     return res.status(201).json({
       ok: true,
-      message: 'Inquiry received and saved to database.',
-      inquiry,
+      message: 'Your message has been sent to Shivang.',
+      senderName: inquiry.name,
     });
   } catch (err) {
     console.error('Failed to save inquiry:', err);
-    return res.status(500).json({ ok: false, error: 'Database write failed.' });
+    return res.status(500).json({ ok: false, error: 'Could not save message.' });
   }
 });
 
+// Owner-only middleware: requires secret x-admin-key header
 function requireAdmin(req, res, next) {
-  const provided = req.headers['x-admin-key'] || req.query.key;
-  if (provided !== ADMIN_KEY) {
-    return res.status(401).json({ ok: false, error: 'Invalid admin key.' });
+  const provided = req.headers['x-admin-key'];
+  if (!keysMatch(provided, ADMIN_KEY)) {
+    return res.status(401).json({ ok: false, error: 'Unauthorized. Invalid owner key.' });
   }
   next();
 }

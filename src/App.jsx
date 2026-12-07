@@ -15,7 +15,6 @@ export default function App() {
   const [introDone, setIntroDone] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [inboxOpen, setInboxOpen] = useState(false);
-  const [inquiryCount, setInquiryCount] = useState(0);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -24,15 +23,28 @@ export default function App() {
     restDelta: 0.001,
   });
 
+  // Owner-only shortcut: visiting /#admin or pressing Ctrl+Shift+A opens the locked Owner Inbox login
   useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data.totalInquiries === 'number') {
-          setInquiryCount(data.totalInquiries);
-        }
-      })
-      .catch(() => {});
+    const checkHash = () => {
+      if (window.location.hash === '#admin' || window.location.hash === '#owner') {
+        setInboxOpen(true);
+      }
+    };
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        setInboxOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.removeEventListener('hashchange', checkHash);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   const handleIntroComplete = useCallback(() => {
@@ -59,8 +71,6 @@ export default function App() {
           introDone={introDone}
           onReplayIntro={handleReplayIntro}
           onOpenAbout={() => setAboutOpen(true)}
-          onOpenInbox={() => setInboxOpen(true)}
-          inquiryCount={inquiryCount}
         />
 
         <main>
@@ -72,18 +82,12 @@ export default function App() {
           <AboutLineWriter />
           <SkillsShowcase />
           <ProjectsShowcase />
-          <ContactSection
-            onInquirySaved={() => setInquiryCount((c) => c + 1)}
-          />
+          <ContactSection onOpenOwnerInbox={() => setInboxOpen(true)} />
         </main>
 
         <AboutDrawer open={aboutOpen} onClose={() => setAboutOpen(false)} />
 
-        <InboxModal
-          open={inboxOpen}
-          onClose={() => setInboxOpen(false)}
-          onCountChange={setInquiryCount}
-        />
+        <InboxModal open={inboxOpen} onClose={() => setInboxOpen(false)} />
       </div>
     </MotionConfig>
   );
