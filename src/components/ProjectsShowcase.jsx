@@ -8,7 +8,7 @@ const HEADING_LETTERS = ['P', 'R', 'O', 'J', 'E', 'C', 'T', 'S'];
 export default function ProjectsShowcase() {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.24 });
+  const inView = useInView(sectionRef, { once: false, amount: 0.16 });
 
   const [hoveredId, setHoveredId] = useState(null);
   const [activeProject, setActiveProject] = useState(null);
@@ -44,9 +44,14 @@ export default function ProjectsShowcase() {
       <div className="relative z-10 max-w-7xl w-full mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 pb-6 mb-12 border-b border-white/25">
           <div>
-            <span className="font-mono-code text-xs tracking-[0.28em] uppercase text-amber-200 text-photo-crisp">
+            <motion.span
+              initial={{ opacity: 0, y: 14 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.45 }}
+              className="block font-mono-code text-xs tracking-[0.28em] uppercase text-amber-200 text-photo-crisp"
+            >
               03 · Selected Work
-            </span>
+            </motion.span>
             <h2 className="mt-2 font-display text-4xl sm:text-6xl font-semibold tracking-[0.12em] text-white text-photo-crisp flex overflow-hidden">
               {HEADING_LETTERS.map((char, i) => (
                 <motion.span
@@ -55,7 +60,7 @@ export default function ProjectsShowcase() {
                   animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 42 }}
                   transition={{
                     duration: 0.55,
-                    delay: i * 0.06,
+                    delay: inView ? i * 0.06 : 0,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="inline-block"
@@ -89,7 +94,7 @@ export default function ProjectsShowcase() {
           </div>
         </div>
 
-        {/* Sequential Pop-Up Card Track with Themed Project Artwork */}
+        {/* Sequential Pop-Up Card Track re-animates on every scroll visit */}
         <div
           ref={trackRef}
           className="flex gap-6 overflow-x-auto no-scrollbar pb-6 pt-4 snap-x snap-mandatory perspective-1200"
@@ -112,8 +117,8 @@ export default function ProjectsShowcase() {
                     : { opacity: 0, y: 110, scale: 0.9 }
                 }
                 transition={{
-                  duration: isHovered || otherHovered ? 0.35 : 0.75,
-                  delay: isHovered || otherHovered ? 0 : 0.25 + idx * 0.22,
+                  duration: isHovered || otherHovered ? 0.35 : 0.72,
+                  delay: !inView || isHovered || otherHovered ? 0 : 0.2 + idx * 0.18,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onMouseEnter={() => setHoveredId(project.id)}
@@ -132,7 +137,6 @@ export default function ProjectsShowcase() {
                 }`}
               >
                 <div>
-                  {/* Project Visual Cover Image */}
                   <div className="relative h-44 rounded-2xl overflow-hidden border border-white/20 mb-4">
                     <img
                       src={project.image}
@@ -198,7 +202,7 @@ export default function ProjectsShowcase() {
         </div>
       </div>
 
-      {/* Project Detail Modal with Matching Website Studio Background (NOT Black) */}
+      {/* Project Detail Modal with Matching Website Studio Background */}
       <AnimatePresence>
         {activeProject && (
           <motion.div
@@ -216,7 +220,6 @@ export default function ProjectsShowcase() {
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-2xl w-full rounded-3xl border border-white/25 overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto"
             >
-              {/* Matching warm website background instead of plain black */}
               <div className="absolute inset-0 pointer-events-none">
                 <img
                   src={PROFILE.scenes.projects}
@@ -235,7 +238,6 @@ export default function ProjectsShowcase() {
                   <X className="w-4 h-4" />
                 </button>
 
-                {/* Project Header Image */}
                 <div className="relative h-44 rounded-2xl overflow-hidden border border-white/25 mb-5">
                   <img
                     src={activeProject.image}

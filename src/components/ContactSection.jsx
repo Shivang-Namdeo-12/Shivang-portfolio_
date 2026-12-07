@@ -7,7 +7,7 @@ const CONTACT_LETTERS = ['C', 'O', 'N', 'T', 'A', 'C', 'T'];
 
 export default function ContactSection({ onOpenOwnerInbox }) {
   const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const inView = useInView(sectionRef, { once: false, amount: 0.18 });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -116,7 +116,7 @@ export default function ContactSection({ onOpenOwnerInbox }) {
                   animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 42 }}
                   transition={{
                     duration: 0.55,
-                    delay: i * 0.06,
+                    delay: inView ? i * 0.06 : 0,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="inline-block"
@@ -130,7 +130,7 @@ export default function ContactSection({ onOpenOwnerInbox }) {
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.55, delay: 0.2 }}
+            transition={{ duration: 0.55, delay: inView ? 0.2 : 0 }}
             className="inline-flex items-center gap-2 rounded-full border border-emerald-300/35 bg-black/30 backdrop-blur-sm px-4 py-1.5 text-xs font-mono-code text-emerald-200"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -144,7 +144,7 @@ export default function ContactSection({ onOpenOwnerInbox }) {
             <motion.div
               initial={{ opacity: 0, x: -55 }}
               animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -55 }}
-              transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, delay: inView ? 0.18 : 0, ease: [0.22, 1, 0.36, 1] }}
               className="rounded-3xl border border-white/20 bg-black/25 backdrop-blur-sm p-6"
             >
               <p className="text-2xl sm:text-[1.7rem] font-light leading-snug text-white">
@@ -161,7 +161,7 @@ export default function ContactSection({ onOpenOwnerInbox }) {
               <motion.div
                 initial={{ opacity: 0, y: 40, scale: 0.92 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
-                transition={{ duration: 0.55, delay: 0.3 }}
+                transition={{ duration: 0.55, delay: inView ? 0.26 : 0 }}
                 whileHover={{ y: -5, scale: 1.02 }}
                 className="sm:col-span-2 rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm p-4 flex items-center justify-between gap-3 hover:border-amber-200/60 transition-colors"
               >
@@ -189,7 +189,7 @@ export default function ContactSection({ onOpenOwnerInbox }) {
               <motion.div
                 initial={{ opacity: 0, y: 40, scale: 0.92 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
-                transition={{ duration: 0.55, delay: 0.38 }}
+                transition={{ duration: 0.55, delay: inView ? 0.34 : 0 }}
                 whileHover={{ y: -5, scale: 1.02 }}
                 className="sm:col-span-2 rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm p-4 flex items-center justify-between gap-3 hover:border-sky-300/60 transition-colors"
               >
@@ -220,7 +220,7 @@ export default function ContactSection({ onOpenOwnerInbox }) {
                 rel="noreferrer"
                 initial={{ opacity: 0, y: 40, scale: 0.92 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
-                transition={{ duration: 0.55, delay: 0.44 }}
+                transition={{ duration: 0.55, delay: inView ? 0.4 : 0 }}
                 whileHover={{ y: -5, scale: 1.03 }}
                 className="rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm p-4 flex items-center justify-between hover:border-white/55 transition-colors"
               >
@@ -236,7 +236,7 @@ export default function ContactSection({ onOpenOwnerInbox }) {
                 rel="noreferrer"
                 initial={{ opacity: 0, y: 40, scale: 0.92 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
-                transition={{ duration: 0.55, delay: 0.5 }}
+                transition={{ duration: 0.55, delay: inView ? 0.46 : 0 }}
                 whileHover={{ y: -5, scale: 1.03 }}
                 className="rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm p-4 flex items-center justify-between hover:border-sky-300/60 transition-colors"
               >
@@ -252,7 +252,7 @@ export default function ContactSection({ onOpenOwnerInbox }) {
           <motion.div
             initial={{ opacity: 0, x: 70, scale: 0.94 }}
             animate={inView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 70, scale: 0.94 }}
-            transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, delay: inView ? 0.3 : 0, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 rounded-3xl border border-white/25 bg-black/25 backdrop-blur-md p-6 sm:p-8"
           >
             <div className="grid grid-cols-3 gap-2 pb-5 mb-6 border-b border-white/20 text-[11px] font-mono-code">

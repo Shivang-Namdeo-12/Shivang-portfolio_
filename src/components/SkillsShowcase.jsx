@@ -41,61 +41,64 @@ function SquareSkillTile({ skill, index, inView, activeSkill, onHover }) {
       }
       transition={{
         duration: 0.65,
-        delay: 0.18 + Math.min(index * 0.045, 0.72),
+        delay: inView ? 0.16 + Math.min(index * 0.045, 0.7) : 0,
         ease: [0.22, 1, 0.36, 1],
       }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      data-cursor-expand="true"
-      style={{
-        transform: tilt.active
-          ? `perspective(650px) translate3d(${tilt.tx}px, ${tilt.ty - 6}px, 18px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.06)`
-          : 'perspective(650px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) scale(1)',
-        transition: tilt.active
-          ? 'transform 95ms ease-out, box-shadow 180ms ease'
-          : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease',
-        boxShadow: tilt.active
-          ? `0 18px 40px -10px rgba(0,0,0,0.75), 0 0 24px -4px ${skill.color}55`
-          : '0 6px 20px -8px rgba(0,0,0,0.45)',
-      }}
-      className={`relative aspect-square rounded-2xl border bg-black/25 backdrop-blur-sm flex flex-col items-center justify-center p-3 select-none cursor-pointer overflow-hidden ${
-        isSelected ? 'border-white/50' : 'border-white/20'
-      }`}
     >
       <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        data-cursor-expand="true"
         style={{
-          opacity: tilt.active ? 1 : 0,
-          background: `radial-gradient(120px circle at ${tilt.px}% ${tilt.py}%, ${skill.color}38, transparent 70%)`,
+          transform: tilt.active
+            ? `perspective(650px) translate3d(${tilt.tx}px, ${tilt.ty - 6}px, 18px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.06)`
+            : 'perspective(650px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) scale(1)',
+          transition: tilt.active
+            ? 'transform 95ms ease-out, box-shadow 180ms ease'
+            : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease',
+          boxShadow: tilt.active
+            ? `0 18px 40px -10px rgba(0,0,0,0.75), 0 0 24px -4px ${skill.color}55`
+            : '0 6px 20px -8px rgba(0,0,0,0.45)',
         }}
-      />
-
-      <motion.div
-        animate={tilt.active ? { scale: 1.18, y: -3 } : { scale: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 360, damping: 20 }}
-        className="relative z-10 w-10 h-10 rounded-xl border border-white/20 bg-black/35 flex items-center justify-center"
+        className={`relative aspect-square rounded-2xl border bg-black/25 backdrop-blur-sm flex flex-col items-center justify-center p-3 select-none cursor-pointer overflow-hidden ${
+          isSelected ? 'border-white/50' : 'border-white/20'
+        }`}
       >
-        <SkillSymbol iconKey={skill.iconKey} color={skill.color} className="w-6 h-6" />
-      </motion.div>
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+          style={{
+            opacity: tilt.active ? 1 : 0,
+            background: `radial-gradient(120px circle at ${tilt.px}% ${tilt.py}%, ${skill.color}38, transparent 70%)`,
+          }}
+        />
 
-      <span className="relative z-10 mt-2.5 text-[11px] sm:text-xs font-heading font-light text-white text-center leading-tight text-photo-crisp">
-        {skill.short}
-      </span>
+        <motion.div
+          animate={tilt.active ? { scale: 1.18, y: -3 } : { scale: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 360, damping: 20 }}
+          className="relative z-10 w-10 h-10 rounded-xl border border-white/20 bg-black/35 flex items-center justify-center"
+        >
+          <SkillSymbol iconKey={skill.iconKey} color={skill.color} className="w-6 h-6" />
+        </motion.div>
 
-      <span
-        className="relative z-10 mt-1 w-5 h-[2px] rounded-full transition-all duration-300"
-        style={{
-          width: tilt.active ? '70%' : '20%',
-          backgroundColor: skill.color,
-        }}
-      />
+        <span className="relative z-10 mt-2.5 text-[11px] sm:text-xs font-heading font-light text-white text-center leading-tight text-photo-crisp">
+          {skill.short}
+        </span>
+
+        <span
+          className="relative z-10 mt-1 w-5 h-[2px] rounded-full transition-all duration-300"
+          style={{
+            width: tilt.active ? '70%' : '20%',
+            backgroundColor: skill.color,
+          }}
+        />
+      </div>
     </motion.div>
   );
 }
 
 export default function SkillsShowcase() {
   const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.3 });
+  const inView = useInView(sectionRef, { once: false, amount: 0.18 });
 
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeSkill, setActiveSkill] = useState(SKILLS[0]);
@@ -149,7 +152,7 @@ export default function SkillsShowcase() {
                   animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 42 }}
                   transition={{
                     duration: 0.55,
-                    delay: i * 0.06,
+                    delay: inView ? i * 0.06 : 0,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="inline-block"
@@ -163,7 +166,7 @@ export default function SkillsShowcase() {
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
-            transition={{ duration: 0.55, delay: 0.2 }}
+            transition={{ duration: 0.55, delay: inView ? 0.2 : 0 }}
             className="flex flex-wrap gap-2"
           >
             {SKILL_CATEGORIES.map((cat) => {
@@ -194,7 +197,7 @@ export default function SkillsShowcase() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left: Rotating Skill Circle flies in from off-screen left when arriving */}
+          {/* Left: Rotating Skill Circle flies in from off-screen left every time you scroll here */}
           <motion.div
             initial={{ opacity: 0, x: -160, scale: 0.65, rotate: -40 }}
             animate={
@@ -202,7 +205,7 @@ export default function SkillsShowcase() {
                 ? { opacity: 1, x: 0, scale: 1, rotate: 0 }
                 : { opacity: 0, x: -160, scale: 0.65, rotate: -40 }
             }
-            transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, delay: inView ? 0.18 : 0, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex items-center justify-center"
           >
             <div
@@ -273,7 +276,7 @@ export default function SkillsShowcase() {
             </div>
           </motion.div>
 
-          {/* Right: Square Tiles fly in from off-screen right/below */}
+          {/* Right: Square Tiles fly in from off-screen right/below every time you scroll here */}
           <div className="lg:col-span-7">
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3.5 sm:gap-4">
               {filtered.map((skill, idx) => (

@@ -4,7 +4,7 @@ import { INTRO_LINES, PROFILE } from '../data/portfolioData';
 
 export default function AboutLineWriter() {
   const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.3 });
+  const inView = useInView(sectionRef, { once: false, amount: 0.18 });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -15,7 +15,10 @@ export default function AboutLineWriter() {
   const [stage, setStage] = useState('idle');
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView) {
+      setStage('idle');
+      return;
+    }
     setStage('covering');
     const t = setTimeout(() => {
       setStage('settled');
@@ -50,7 +53,7 @@ export default function AboutLineWriter() {
             ? { opacity: 0.96, scale: 1.02, x: '0%' }
             : stage === 'settled'
             ? { opacity: 0, scale: 0.84, x: '26%' }
-            : { opacity: 0, scale: 1.08 }
+            : { opacity: 0, scale: 1.08, x: '0%' }
         }
         transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
