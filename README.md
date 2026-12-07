@@ -2,16 +2,15 @@
 
 Full-stack developer portfolio built with **React 19**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, **Node.js / Express**, and **SQLite** (`node:sqlite`).
 
-## Features
-- **Particle Coalesce Entrance**: Opens with a dark glowing name screen (`Shivang Namdeo`) that dissolves thousands of sampled portrait particles into the full hero stage while gliding the name into the top navbar.
-- **Dual-Portrait Face Sliding & 3D Tilt**: Interactive horizontal face-slider + auto-slide + 3D parallax between both uploaded portraits (`/images/portrait-studio.jpg` and `/images/portrait-blazer.jpg`).
-- **Scroll-Triggered Line-by-Line Writer**: The About Me section writes out your introduction sequentially line by line when scrolled into view.
-- **Cursor-Reactive Skills Grid**: Every technical skill from your resume includes a custom SVG symbol, live cursor-tracking spotlight radial glow, 3D tilt, and animated progress bar.
-- **3D Pop-Out Projects Section**: Dedicated showcase for **AstroVision**, **SmartChef**, and **FoodieCart** where each project card emerges forward in 3D space on hover and opens a full case-study modal on click.
-- **Full-Stack Recruiter Contact + SQLite Database**:
-  - `POST /api/contact` — Validates and persists recruiter inquiries (`name`, `email`, `visitorRole`, `company`, `message`) into `server/data/portfolio.db`.
-  - `GET /api/health` — Reports server & SQLite database health and inquiry count.
-  - `GET /api/inquiries`, `PATCH /api/inquiries/:id`, `DELETE /api/inquiries/:id` — Protected by `x-admin-key` (default: `shivang-2026`, configurable via `PORTFOLIO_ADMIN_KEY`) and viewable live via the navbar **Inbox** drawer.
+## Key Features
+- **Particle Coalesce Intro**: Starts fresh from the top on every page load/refresh with a glowing `Shivang Namdeo` entrance and particle reveal into your seated studio portrait.
+- **Introduction (`Introduce Myself`)**: Portrait full-screen sweep and recede into your 6th studio backdrop with a unified 5-line introduction reveal.
+- **Skills (`SKILLS`)**: Rotating circular skill orbit + side-hover 3D square logo tiles over your 2nd studio backdrop.
+- **Projects (`PROJECTS`)**: Scrollable pop-up project cards with custom artwork for **AstroVision**, **SmartChef**, and **FoodieCart**, plus a warm studio-matched case-study modal.
+- **About Drawer**: Clicking **About** in the navbar slides open your full resume dossier over your 5th studio backdrop.
+- **Private Owner Inbox & Public Contact Form**:
+  - Visitors/recruiters can submit inquiries via `POST /api/contact` and receive only a delivery confirmation.
+  - Only you can unlock the private inbox at `/#admin` (or `Ctrl+Shift+A` / footer `Owner` lock) using your `PORTFOLIO_ADMIN_KEY`.
 
 ## Run Locally
 ```bash
@@ -26,4 +25,11 @@ npm run dev
 npm run build
 npm start
 ```
-Serves both the built React frontend (`dist/`) and the Express + SQLite API on `http://localhost:3001`.
+
+## Deploy to Render / Railway / Fly.io
+- **Node Version:** `>=22.5.0` (configured via `"engines"` in `package.json` for built-in `node:sqlite`)
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start`
+- **Environment Variables:**
+  - `PORTFOLIO_ADMIN_KEY` — your secret password for unlocking `/#admin`
+  - `DATA_DIR` *(optional)* — path to a persistent disk mount for `portfolio.db`

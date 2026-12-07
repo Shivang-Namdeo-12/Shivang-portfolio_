@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-export default function Navbar({ introDone, onReplayIntro, onOpenAbout }) {
+export default function Navbar({ introDone, onOpenAbout }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -53,25 +52,13 @@ export default function Navbar({ introDone, onReplayIntro, onOpenAbout }) {
           </a>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenAbout}
-            className="md:hidden rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-zinc-200 hover:text-white cursor-pointer"
-          >
-            About
-          </button>
-
-          <button
-            type="button"
-            onClick={onReplayIntro}
-            title="Replay particle intro"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/35 backdrop-blur-md px-3 py-1.5 text-xs text-zinc-300 hover:text-white hover:border-amber-300/50 transition cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Replay</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onOpenAbout}
+          className="md:hidden rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-zinc-200 hover:text-white cursor-pointer"
+        >
+          About
+        </button>
       </div>
     </motion.header>
   );

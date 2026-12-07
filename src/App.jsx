@@ -11,7 +11,6 @@ import AboutDrawer from './components/AboutDrawer';
 import InboxModal from './components/InboxModal';
 
 export default function App() {
-  const [introKey, setIntroKey] = useState(0);
   const [introDone, setIntroDone] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [inboxOpen, setInboxOpen] = useState(false);
@@ -23,8 +22,16 @@ export default function App() {
     restDelta: 0.001,
   });
 
-  // Owner-only shortcut: visiting /#admin or pressing Ctrl+Shift+A opens the locked Owner Inbox login
+  // Always start from the very top (Hero intro) on page load/refresh
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+    const resetTop = () => window.scrollTo(0, 0);
+    window.addEventListener('beforeunload', resetTop);
+
     const checkHash = () => {
       if (window.location.hash === '#admin' || window.location.hash === '#owner') {
         setInboxOpen(true);
@@ -42,6 +49,7 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      window.removeEventListener('beforeunload', resetTop);
       window.removeEventListener('hashchange', checkHash);
       window.removeEventListener('keydown', onKeyDown);
     };
@@ -50,12 +58,6 @@ export default function App() {
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
   }, []);
-
-  const handleReplayIntro = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setIntroDone(false);
-    setIntroKey((k) => k + 1);
-  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -69,13 +71,12 @@ export default function App() {
 
         <Navbar
           introDone={introDone}
-          onReplayIntro={handleReplayIntro}
           onOpenAbout={() => setAboutOpen(true)}
         />
 
         <main>
           <HeroParticleIntro
-            introKey={introKey}
+            introKey={0}
             introDone={introDone}
             onIntroComplete={handleIntroComplete}
           />

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
-import { RotateCcw } from 'lucide-react';
 import { INTRO_LINES, PROFILE } from '../data/portfolioData';
 
 export default function AboutLineWriter() {
@@ -13,9 +12,7 @@ export default function AboutLineWriter() {
   });
   const bgY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
-  // Stage: 'idle' -> 'covering' (portrait fills screen) -> 'settled' (recedes & heading + all lines animate in)
   const [stage, setStage] = useState('idle');
-  const [runId, setRunId] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
@@ -24,12 +21,7 @@ export default function AboutLineWriter() {
       setStage('settled');
     }, 620);
     return () => clearTimeout(t);
-  }, [inView, runId]);
-
-  const handleReplay = () => {
-    setStage('covering');
-    setRunId((n) => n + 1);
-  };
+  }, [inView]);
 
   return (
     <section
@@ -73,7 +65,7 @@ export default function AboutLineWriter() {
 
       {/* Beat 2: Left-aligned "Introduce Myself" + unified simultaneous 5-line animation */}
       <div className="relative z-10 max-w-5xl w-full mx-auto">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-6 mb-10 border-b border-white/25">
+        <div className="pb-6 mb-10 border-b border-white/25">
           <motion.div
             initial={{ opacity: 0, x: -48 }}
             animate={
@@ -90,22 +82,12 @@ export default function AboutLineWriter() {
               Introduce Myself
             </h2>
           </motion.div>
-
-          <button
-            type="button"
-            onClick={handleReplay}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/25 backdrop-blur-sm px-4 py-1.5 text-xs font-mono-code text-white/90 hover:border-amber-200 hover:text-amber-200 transition cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Replay
-          </button>
         </div>
 
-        {/* Whole 5-line introduction animates smoothly together in one fluid sweep */}
         <div className="space-y-4 text-photo-crisp">
           {INTRO_LINES.map((line, index) => (
             <motion.p
-              key={`${runId}-${index}`}
+              key={index}
               initial={{ opacity: 0, x: -32, y: 18 }}
               animate={
                 stage === 'settled'
